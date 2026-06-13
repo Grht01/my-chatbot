@@ -1,0 +1,3479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GreenWeave Legal AI — Bangladesh Business Law</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --p1: #0a3d1f;
+            --p2: #1B5E20;
+            --p3: #2E7D32;
+            --p4: #43A047;
+            --p5: #66BB6A;
+            --gold: #F59E0B;
+            --gold2: #FCD34D;
+            --red: #EF4444;
+            --blue: #3B82F6;
+            --bg: #0c0c0f;
+            --bg2: #111318;
+            --bg3: #161b22;
+            --bg4: #1c2128;
+            --bg5: #21262d;
+            --surface: #21262d;
+            --surface2: #2d333b;
+            --border: rgba(255,255,255,0.06);
+            --border2: rgba(255,255,255,0.1);
+            --t1: #f0f6fc;
+            --t2: #c9d1d9;
+            --t3: #8b949e;
+            --t4: #484f58;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+            --shadow: 0 4px 16px rgba(0,0,0,0.5);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+            --glow: 0 0 24px rgba(67,160,71,0.12);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --sidebar-w: 280px;
+            --header-h: 56px;
+            --input-h: 72px;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --bg2: #f6f8fa;
+            --bg3: #f0f2f5;
+            --bg4: #e9ecef;
+            --bg5: #dee1e6;
+            --surface: #ffffff;
+            --surface2: #f6f8fa;
+            --border: rgba(0,0,0,0.08);
+            --border2: rgba(0,0,0,0.12);
+            --t1: #0d1117;
+            --t2: #24292f;
+            --t3: #57606a;
+            --t4: #8c959f;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --glow: 0 0 24px rgba(67,160,71,0.08);
+        }
+
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            height: 100dvh;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+        textarea { font-family: inherit; outline: none; border: none; resize: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--t4); }
+
+        /* ========== LAYOUT ========== */
+        .app {
+            display: flex;
+            height: 100dvh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: var(--sidebar-w);
+            height: 100%;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--p3), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(67,160,71,0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--t1);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.62rem;
+            color: var(--t3);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .new-chat-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background: linear-gradient(135deg, var(--p3), var(--p2));
+            color: #fff;
+            border-radius: var(--radius);
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(67,160,71,0.25);
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(67,160,71,0.35);
+        }
+
+        .new-chat-btn:active { transform: scale(0.98); }
+
+        /* Sidebar Nav */
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 8px;
+        }
+
+        .nav-section {
+            margin-bottom: 16px;
+        }
+
+        .nav-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: var(--t4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 8px;
+            margin-bottom: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.8rem;
+            color: var(--t2);
+            position: relative;
+        }
+
+        .nav-item:hover { background: var(--bg3); color: var(--t1); }
+        .nav-item.active { background: rgba(67,160,71,0.12); color: var(--p5); }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            background: var(--p4);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .nav-item-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+        }
+
+        .nav-item.active .nav-item-icon {
+            background: rgba(67,160,71,0.15);
+            border-color: rgba(67,160,71,0.25);
+        }
+
+        .nav-item-info { flex: 1; min-width: 0; }
+        .nav-item-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .nav-item-meta { font-size: 0.62rem; color: var(--t4); margin-top: 1px; }
+
+        .nav-badge {
+            background: var(--p3);
+            color: #fff;
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 8px;
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.78rem;
+            color: var(--t2);
+            background: var(--bg3);
+        }
+
+        .theme-toggle:hover { background: var(--bg4); }
+
+        .toggle-switch {
+            width: 36px;
+            height: 20px;
+            background: var(--p3);
+            border-radius: 10px;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.off { background: var(--bg5); }
+
+        .toggle-knob {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .toggle-knob.on { transform: translateX(16px); }
+
+        /* ========== MAIN AREA ========== */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        /* ========== TOPBAR ========== */
+        .topbar {
+            height: var(--header-h);
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .menu-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: var(--bg3);
+            color: var(--t2);
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .menu-btn:hover { background: var(--bg4); color: var(--t1); }
+
+        .topbar-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--t1);
+        }
+
+        .topbar-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.62rem;
+            font-weight: 600;
+            background: rgba(67,160,71,0.15);
+            color: var(--p5);
+            border: 1px solid rgba(67,160,71,0.2);
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .topbar-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .topbar-btn:hover {
+            background: var(--bg3);
+            color: var(--t1);
+            border-color: var(--border);
+        }
+
+        /* Online Status */
+        .online-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            color: var(--t3);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1.5px solid #22c55e;
+            animation: pingAnim 2s infinite;
+        }
+
+        @keyframes pingAnim {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* ========== CHAT CONTAINER ========== */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 0;
+            scroll-behavior: smooth;
+        }
+
+        .chat-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* ========== WELCOME SCREEN ========== */
+        .welcome {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px 20px;
+            text-align: center;
+            animation: fadeUp 0.5s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--p3), var(--p4));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(67,160,71,0.25);
+            position: relative;
+        }
+
+        .welcome-logo::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 23px;
+            border: 1px solid rgba(67,160,71,0.2);
+            animation: logoBorder 3s infinite ease-in-out;
+        }
+
+        @keyframes logoBorder {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--t1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .welcome p {
+            font-size: 0.85rem;
+            color: var(--t3);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .law-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .law-chip {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid var(--border2);
+            color: var(--t3);
+            background: var(--bg2);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .law-chip:hover {
+            background: rgba(67,160,71,0.1);
+            border-color: var(--p4);
+            color: var(--p5);
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .suggestion-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .suggestion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--p3), var(--p5));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .suggestion-card:hover {
+            border-color: rgba(67,160,71,0.3);
+            background: var(--bg3);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .suggestion-card:hover::before { opacity: 1; }
+
+        .suggestion-card:active { transform: scale(0.98); }
+
+        .sc-icon {
+            font-size: 1.2rem;
+        }
+
+        .sc-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--t1);
+            line-height: 1.3;
+        }
+
+        .sc-desc {
+            font-size: 0.7rem;
+            color: var(--t4);
+            line-height: 1.4;
+        }
+
+        .sc-arrow {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            color: var(--t4);
+            font-size: 0.7rem;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .suggestion-card:hover .sc-arrow { opacity: 1; transform: translateX(2px); }
+
+        /* ========== MESSAGES ========== */
+        .message-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            animation: msgIn 0.3s ease-out;
+        }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .msg-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .message.bot .msg-avatar {
+            background: linear-gradient(135deg, var(--p3), var(--p4));
+            box-shadow: 0 2px 8px rgba(67,160,71,0.2);
+        }
+
+        .message.user .msg-avatar {
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            box-shadow: 0 2px 8px rgba(245,158,11,0.2);
+        }
+
+        .msg-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .message.user .msg-wrapper { align-items: flex-end; }
+        .message.bot .msg-wrapper { align-items: flex-start; }
+
+        .msg-bubble {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: var(--radius-xl);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            position: relative;
+            word-break: break-word;
+        }
+
+        .message.user .msg-bubble {
+            background: linear-gradient(135deg, var(--p2), var(--p3));
+            color: #fff;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 2px 12px rgba(27,94,32,0.3);
+        }
+
+        .message.bot .msg-bubble {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 6px;
+            color: var(--t1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Message Actions */
+        .msg-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .message:hover .msg-actions { opacity: 1; }
+
+        .msg-action-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .msg-action-btn:hover {
+            background: var(--bg4);
+            color: var(--t1);
+            border-color: var(--border2);
+        }
+
+        .msg-action-btn.speaking {
+            background: rgba(245,158,11,0.15);
+            color: var(--gold);
+            border-color: rgba(245,158,11,0.3);
+            animation: speakPulse 1s infinite;
+        }
+
+        @keyframes speakPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.3); }
+            50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); }
+        }
+
+        .msg-time {
+            font-size: 0.62rem;
+            color: var(--t4);
+            padding: 0 4px;
+        }
+
+        /* ========== MARKDOWN RENDERING ========== */
+        .msg-bubble h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--t1);
+            margin: 16px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.3;
+        }
+
+        .msg-bubble h2:first-child { margin-top: 0; }
+
+        .msg-bubble h3 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--p5);
+            margin: 14px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        [data-theme="light"] .msg-bubble h3 { color: var(--p2); }
+
+        .msg-bubble h4 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--t2);
+            margin: 12px 0 6px;
+        }
+
+        .msg-bubble p {
+            margin: 6px 0;
+            color: var(--t2);
+        }
+
+        [data-theme="light"] .msg-bubble p { color: var(--t2); }
+
+        .msg-bubble strong {
+            font-weight: 600;
+            color: var(--t1);
+        }
+
+        .msg-bubble em {
+            font-style: italic;
+            color: var(--t3);
+        }
+
+        .msg-bubble ul, .msg-bubble ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .msg-bubble li {
+            margin: 5px 0;
+            color: var(--t2);
+            line-height: 1.6;
+            font-size: 0.85rem;
+        }
+
+        .msg-bubble li::marker { color: var(--p4); }
+
+        .msg-bubble code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(67,160,71,0.1);
+            border: 1px solid rgba(67,160,71,0.15);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            color: var(--p5);
+        }
+
+        [data-theme="light"] .msg-bubble code {
+            background: rgba(27,94,32,0.08);
+            color: var(--p2);
+        }
+
+        .msg-bubble pre {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .msg-bubble pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--t2);
+        }
+
+        /* Tables */
+        .msg-bubble .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .msg-bubble table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .msg-bubble th {
+            background: rgba(67,160,71,0.1);
+            padding: 9px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--p5);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        [data-theme="light"] .msg-bubble th { color: var(--p2); }
+
+        .msg-bubble td {
+            padding: 8px 12px;
+            color: var(--t2);
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            font-size: 0.8rem;
+        }
+
+        .msg-bubble tr:last-child td { border-bottom: none; }
+        .msg-bubble tr:hover td { background: rgba(67,160,71,0.03); }
+
+        /* Blockquotes / callouts */
+        .msg-bubble blockquote {
+            border-left: 3px solid var(--gold);
+            background: rgba(245,158,11,0.05);
+            padding: 10px 14px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 10px 0;
+            font-style: italic;
+            color: var(--t3);
+            font-size: 0.82rem;
+        }
+
+        /* Special callout boxes */
+        .callout {
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin: 10px 0;
+            font-size: 0.82rem;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .callout.scenario {
+            background: rgba(59,130,246,0.06);
+            border: 1px solid rgba(59,130,246,0.15);
+        }
+
+        .callout.legal {
+            background: rgba(245,158,11,0.06);
+            border: 1px solid rgba(245,158,11,0.15);
+        }
+
+        .callout.warning {
+            background: rgba(239,68,68,0.06);
+            border: 1px solid rgba(239,68,68,0.15);
+        }
+
+        .callout.tip {
+            background: rgba(67,160,71,0.06);
+            border: 1px solid rgba(67,160,71,0.15);
+        }
+
+        .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+        .callout-body { flex: 1; }
+        .callout-title { font-weight: 600; margin-bottom: 4px; font-size: 0.8rem; }
+
+        .callout.scenario .callout-title { color: var(--blue); }
+        .callout.legal .callout-title { color: var(--gold); }
+        .callout.warning .callout-title { color: var(--red); }
+        .callout.tip .callout-title { color: var(--p5); }
+
+        /* Horizontal rule */
+        .msg-bubble hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        /* Step list */
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--p3);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .step-text { font-size: 0.82rem; color: var(--t2); line-height: 1.6; }
+
+        /* ========== TYPING INDICATOR ========== */
+        .typing {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .typing.show { display: flex; }
+
+        .typing-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--p3), var(--p4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .typing-bubble {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            border-bottom-left-radius: 6px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--p4);
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-7px); opacity: 1; }
+        }
+
+        /* ========== QUICK SUGGESTIONS BAR ========== */
+        .quick-bar {
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-shrink: 0;
+        }
+
+        .quick-bar::-webkit-scrollbar { display: none; }
+
+        .quick-pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border2);
+            background: var(--bg2);
+            color: var(--t3);
+            font-size: 0.72rem;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .quick-pill:hover {
+            background: rgba(67,160,71,0.1);
+            border-color: var(--p4);
+            color: var(--p5);
+            transform: translateY(-1px);
+        }
+
+        .quick-pill:active { transform: scale(0.97); }
+
+        /* ========== INPUT AREA ========== */
+        .input-area {
+            padding: 12px 16px 16px;
+            background: var(--bg);
+            flex-shrink: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .input-box {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg2);
+            border: 1.5px solid var(--border2);
+            border-radius: var(--radius-xl);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .input-box:focus-within {
+            border-color: var(--p4);
+            box-shadow: 0 0 0 3px rgba(67,160,71,0.08);
+        }
+
+        .input-top {
+            display: flex;
+            align-items: flex-end;
+            padding: 12px 14px 10px;
+            gap: 8px;
+        }
+
+        .input-textarea {
+            flex: 1;
+            background: transparent;
+            color: var(--t1);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            padding: 2px 0;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .input-textarea::placeholder { color: var(--t4); }
+
+        .input-actions {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .input-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--t4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .input-btn:hover {
+            color: var(--t2);
+            background: var(--bg3);
+        }
+
+        .send-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--p3);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(67,160,71,0.3);
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: var(--p4);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(67,160,71,0.4);
+        }
+
+        .send-btn:active { transform: scale(0.95); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        .mic-btn.recording {
+            color: var(--red) !important;
+            background: rgba(239,68,68,0.1) !important;
+            animation: micPulse 1s infinite;
+        }
+
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.3); }
+            50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+        }
+
+        .input-bottom {
+            padding: 0 14px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .char-count {
+            font-size: 0.62rem;
+            color: var(--t4);
+        }
+
+        .char-count.warn { color: var(--red); }
+
+        .input-hint {
+            font-size: 0.62rem;
+            color: var(--t4);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kbd {
+            padding: 1px 4px;
+            border: 1px solid var(--border2);
+            border-radius: 3px;
+            font-size: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--t4);
+            background: var(--bg3);
+        }
+
+        /* ========== SIDEBAR OVERLAY (mobile) ========== */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 49;
+            backdrop-filter: blur(4px);
+        }
+
+        .sidebar-overlay.show { display: block; }
+
+        /* ========== VOICE MODAL ========== */
+        .voice-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .voice-modal.show { display: flex; }
+
+        .voice-content {
+            text-align: center;
+            color: var(--t1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .voice-ring {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .voice-ring::before, .voice-ring::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(239,68,68,0.3);
+            animation: voiceRing 1.5s infinite;
+        }
+
+        .voice-ring::after { animation-delay: 0.5s; }
+
+        @keyframes voiceRing {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .voice-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), #c2410c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 8px 24px rgba(239,68,68,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .voice-circle:hover { transform: scale(1.05); }
+        .voice-circle:active { transform: scale(0.95); }
+
+        .voice-title { font-size: 1rem; font-weight: 600; }
+        .voice-transcript {
+            font-size: 0.85rem;
+            color: var(--t3);
+            max-width: 280px;
+            line-height: 1.5;
+            min-height: 40px;
+        }
+
+        .voice-cancel {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border2);
+            background: var(--bg3);
+            color: var(--t2);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .voice-cancel:hover { background: var(--bg4); }
+
+        /* ========== TOAST ========== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg4);
+            border: 1px solid var(--border2);
+            color: var(--t1);
+            padding: 10px 18px;
+            border-radius: var(--radius-lg);
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success .toast-icon { color: #22c55e; }
+        .toast.error .toast-icon { color: var(--red); }
+        .toast.info .toast-icon { color: var(--blue); }
+
+        /* ========== SEARCH / EXPORT MODAL ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 150;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal {
+            background: var(--bg2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+            animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(-20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--t1);
+        }
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover { background: var(--bg4); color: var(--t1); }
+
+        /* ========== SCROLLING ANIMATION FOR BG ========== */
+        .bg-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0;
+            font-size: 1rem;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+            5% { opacity: 0.04; }
+            95% { opacity: 0.04; }
+            100% { transform: translateY(-100px) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            :root { --sidebar-w: 260px; }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100%;
+                transform: translateX(-100%);
+                z-index: 50;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .sidebar.open { transform: translateX(0); }
+
+            .menu-btn { display: flex; }
+
+            .topbar-badge { display: none; }
+
+            .suggestion-grid { grid-template-columns: 1fr; }
+
+            .msg-bubble { max-width: 92%; font-size: 0.85rem; }
+
+            .input-hint { display: none; }
+
+            .quick-bar { padding: 8px 12px; }
+
+            .chat-inner { padding: 0 12px; }
+
+            .welcome { padding: 24px 12px 16px; }
+
+            .welcome h2 { font-size: 1.3rem; }
+
+            .law-chips { gap: 4px; }
+
+            .law-chip { font-size: 0.68rem; padding: 4px 10px; }
+        }
+
+        @media (max-width: 380px) {
+            .topbar { padding: 0 10px; }
+            .input-area { padding: 8px 10px 12px; }
+            .msg-bubble { padding: 10px 14px; }
+        }
+
+        /* ========== EMPTY STATE ========== */
+        .empty-messages {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 12px;
+            color: var(--t4);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .empty-messages.show { display: flex; }
+
+        /* ========== CODE HIGHLIGHT ========== */
+        .section-ref {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(67,160,71,0.08);
+            border: 1px solid rgba(67,160,71,0.15);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            color: var(--p5);
+        }
+
+        /* ========== PROGRESS/LOADING ========== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--p3), var(--p5), var(--gold));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-bar.loading {
+            animation: progressLoad 1.5s ease-in-out infinite;
+        }
+
+        @keyframes progressLoad {
+            0% { left: -100%; width: 100%; }
+            100% { left: 100%; width: 100%; }
+        }
+
+        /* ========== FONT SIZE CONTROL ========== */
+        .chat-container[data-fontsize="small"] .msg-bubble { font-size: 0.8rem; }
+        .chat-container[data-fontsize="large"] .msg-bubble { font-size: 0.95rem; }
+    </style>
+</head>
+<body data-theme="dark">
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Background Particles -->
+<div class="bg-particles" id="bgParticles"></div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Voice Modal -->
+<div class="voice-modal" id="voiceModal">
+    <div class="voice-content">
+        <div class="voice-ring">
+            <div class="voice-circle" onclick="stopVoice()">🎙️</div>
+        </div>
+        <div class="voice-title">Listening...</div>
+        <div class="voice-transcript" id="voiceTranscript">Ask your legal question</div>
+        <button class="voice-cancel" onclick="stopVoice()">
+            <i class="fas fa-stop-circle"></i> Stop Recording
+        </button>
+    </div>
+</div>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Export Modal -->
+<div class="modal-overlay" id="exportModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">📤 Export Conversation</div>
+            <button class="modal-close" onclick="closeModal('exportModal')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+            <button onclick="exportChat('txt')" style="padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);font-size:0.85rem;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:all 0.2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background='var(--bg3)'">
+                <span style="font-size:1.2rem">📄</span>
+                <div><div style="font-weight:600">Text File (.txt)</div><div style="font-size:0.72rem;color:var(--t4)">Plain text, easy to read</div></div>
+            </button>
+            <button onclick="exportChat('md')" style="padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);font-size:0.85rem;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:all 0.2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background='var(--bg3)'">
+                <span style="font-size:1.2rem">📝</span>
+                <div><div style="font-weight:600">Markdown (.md)</div><div style="font-size:0.72rem;color:var(--t4)">Formatted, for reports</div></div>
+            </button>
+            <button onclick="exportChat('json')" style="padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);font-size:0.85rem;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:all 0.2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background='var(--bg3)'">
+                <span style="font-size:1.2rem">🗂️</span>
+                <div><div style="font-weight:600">JSON Data (.json)</div><div style="font-size:0.72rem;color:var(--t4)">Structured data format</div></div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- App Layout -->
+<div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-logo">⚖️</div>
+                <div class="brand-text">
+                    <h1>GreenWeave Legal</h1>
+                    <span>AI Legal Advisor</span>
+                </div>
+            </div>
+            <button class="new-chat-btn" onclick="newChat()">
+                <i class="fas fa-plus"></i> New Conversation
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <!-- Laws Section -->
+            <div class="nav-section">
+                <div class="nav-label">📚 Core Laws</div>
+
+                <div class="nav-item" onclick="quickLaw('partnership')">
+                    <div class="nav-item-icon">🤝</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Partnership Act</div>
+                        <div class="nav-item-meta">1932 · Startup Phase</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="quickLaw('contract')">
+                    <div class="nav-item-icon">📜</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Contract Act</div>
+                        <div class="nav-item-meta">1872 · Agreements</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="quickLaw('saleofgoods')">
+                    <div class="nav-item-icon">📦</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Sale of Goods Act</div>
+                        <div class="nav-item-meta">1930 · Trade & Export</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="quickLaw('ni')">
+                    <div class="nav-item-icon">🏦</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Negotiable Instruments</div>
+                        <div class="nav-item-meta">1881 · Finance</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="quickLaw('companies')">
+                    <div class="nav-item-icon">🏢</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Companies Act</div>
+                        <div class="nav-item-meta">1994 · Corporate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenarios Section -->
+            <div class="nav-section">
+                <div class="nav-label">📋 Scenarios</div>
+
+                <div class="nav-item" onclick="loadScenario('journey')">
+                    <div class="nav-item-icon">🛤️</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Full Legal Journey</div>
+                        <div class="nav-item-meta">Complete overview</div>
+                    </div>
+                    <span class="nav-badge">HOT</span>
+                </div>
+
+                <div class="nav-item" onclick="loadScenario('bounced')">
+                    <div class="nav-item-icon">💳</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Bounced Cheque</div>
+                        <div class="nav-item-meta">NI Act Section 138</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="loadScenario('export')">
+                    <div class="nav-item-icon">🌍</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Export Transaction</div>
+                        <div class="nav-item-meta">International trade law</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="loadScenario('breach')">
+                    <div class="nav-item-icon">⚠️</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Breach of Contract</div>
+                        <div class="nav-item-meta">Remedies & damages</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="loadScenario('compliance')">
+                    <div class="nav-item-icon">✅</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Compliance Checklist</div>
+                        <div class="nav-item-meta">All requirements</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Section -->
+            <div class="nav-section">
+                <div class="nav-label">🔧 Tools</div>
+
+                <div class="nav-item" onclick="openModal('exportModal')">
+                    <div class="nav-item-icon">📤</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Export Chat</div>
+                        <div class="nav-item-meta">TXT, MD, JSON</div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="changeFontSize()">
+                    <div class="nav-item-icon">🔤</div>
+                    <div class="nav-item-info">
+                        <div class="nav-item-name">Font Size</div>
+                        <div class="nav-item-meta" id="fontSizeLabel">Normal</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:500;">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel">Dark Mode</span>
+                </div>
+                <div class="toggle-switch" id="toggleSwitch">
+                    <div class="toggle-knob on" id="toggleKnob"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN AREA ===== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="topbar-center">
+                <div class="online-status">
+                    <div class="status-dot"></div>
+                </div>
+                <div class="topbar-title">GreenWeave Legal AI</div>
+                <div class="topbar-badge">BD Law Expert</div>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="newChat()" title="New Chat">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="topbar-btn" onclick="openModal('exportModal')" title="Export">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="topbar-btn" onclick="toggleSidebar()" title="Menu" style="display:none" id="topSidebarBtn">
+                    <i class="fas fa-book-open"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-inner" id="chatInner">
+
+                <!-- Welcome Screen -->
+                <div class="welcome" id="welcomeScreen">
+                    <div class="welcome-logo">⚖️</div>
+                    <h2>GreenWeave Legal Advisor</h2>
+                    <p>Your intelligent AI companion for understanding how five key Bangladeshi business laws shaped GreenWeave Bangladesh Ltd.'s remarkable journey from a partnership startup to a corporate powerhouse.</p>
+
+                    <div class="law-chips">
+                        <div class="law-chip" onclick="quickLaw('partnership')">🤝 Partnership Act 1932</div>
+                        <div class="law-chip" onclick="quickLaw('contract')">📜 Contract Act 1872</div>
+                        <div class="law-chip" onclick="quickLaw('saleofgoods')">📦 Sale of Goods 1930</div>
+                        <div class="law-chip" onclick="quickLaw('ni')">🏦 NI Act 1881</div>
+                        <div class="law-chip" onclick="quickLaw('companies')">🏢 Companies Act 1994</div>
+                    </div>
+
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="loadScenario('journey')">
+                            <div class="sc-icon">🛤️</div>
+                            <div class="sc-title">GreenWeave's Full Legal Journey</div>
+                            <div class="sc-desc">Partnership to corporate — complete evolution</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="suggestion-card" onclick="quickLaw('companies')">
+                            <div class="sc-icon">🏢</div>
+                            <div class="sc-title">Corporate Transformation</div>
+                            <div class="sc-desc">Companies Act 1994 — Pvt. Ltd. incorporation</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="suggestion-card" onclick="loadScenario('bounced')">
+                            <div class="sc-icon">💳</div>
+                            <div class="sc-title">Bounced Cheque Scenario</div>
+                            <div class="sc-desc">NI Act Section 138 — Legal consequences</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="suggestion-card" onclick="loadScenario('export')">
+                            <div class="sc-icon">🌍</div>
+                            <div class="sc-title">Export Transaction Law</div>
+                            <div class="sc-desc">Sale of Goods Act — International trade</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="suggestion-card" onclick="loadScenario('breach')">
+                            <div class="sc-icon">⚠️</div>
+                            <div class="sc-title">Breach of Contract</div>
+                            <div class="sc-desc">Contract Act 1872 — Remedies & damages</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="suggestion-card" onclick="loadScenario('compliance')">
+                            <div class="sc-icon">✅</div>
+                            <div class="sc-title">Compliance Checklist</div>
+                            <div class="sc-desc">All legal obligations for GreenWeave Ltd.</div>
+                            <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="chat-inner" style="padding-top:0;padding-bottom:4px;">
+                <div class="typing" id="typingIndicator">
+                    <div class="typing-avatar">⚖️</div>
+                    <div class="typing-bubble">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                    <span style="font-size:0.72rem;color:var(--t4)">Analyzing legal context...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Suggestions Bar -->
+        <div class="quick-bar" id="quickBar">
+            <div class="quick-pill" onclick="quickLaw('partnership')">🤝 Partnership Act</div>
+            <div class="quick-pill" onclick="quickLaw('companies')">🏢 Companies Act</div>
+            <div class="quick-pill" onclick="loadScenario('bounced')">💳 Bounced Cheque</div>
+            <div class="quick-pill" onclick="quickLaw('contract')">📜 Contract Law</div>
+            <div class="quick-pill" onclick="loadScenario('export')">🌍 Export Law</div>
+            <div class="quick-pill" onclick="loadScenario('breach')">⚠️ Breach Remedies</div>
+            <div class="quick-pill" onclick="quickLaw('ni')">🏦 NI Act</div>
+            <div class="quick-pill" onclick="loadScenario('compliance')">✅ Compliance</div>
+            <div class="quick-pill" onclick="loadScenario('dissolution')">🔚 Dissolution</div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-box">
+                <div class="input-top">
+                    <textarea
+                        id="userInput"
+                        class="input-textarea"
+                        placeholder="Ask about GreenWeave's legal journey... (e.g., What happens if GreenWeave issues a bounced cheque?)"
+                        rows="1"
+                        maxlength="2000"
+                        onkeydown="handleKey(event)"
+                        oninput="handleInput(this)"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="input-btn mic-btn" id="micBtn" onclick="toggleVoice()" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-bottom">
+                    <div class="char-count" id="charCount">0 / 2000</div>
+                    <div class="input-hint">
+                        <kbd class="kbd">Enter</kbd> to send &nbsp;·&nbsp; <kbd class="kbd">Shift+Enter</kbd> for new line
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+/* ================================================
+   GREENWEAVE LEGAL CHATBOT — ADVANCED ENGINE v3.0
+   ================================================ */
+
+// ============ CONFIG ============
+const CONFIG = {
+    API_KEY: '',  // Add your Gemini API key here
+    API_URL: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+    MAX_HISTORY: 30,
+    TYPING_DELAY: 600,
+    FONT_SIZES: ['small', 'normal', 'large'],
+};
+
+// ============ STATE ============
+const STATE = {
+    history: [],
+    processing: false,
+    recording: false,
+    speaking: null,
+    recognition: null,
+    theme: 'dark',
+    fontSizeIndex: 1,
+    messageCount: 0,
+};
+
+// ============ SYSTEM PROMPT ============
+const SYSTEM_PROMPT = `You are the GreenWeave Legal Advisor — a sophisticated AI legal assistant for the academic project "GreenWeave Bangladesh Ltd.: A Legal Journey to Corporate Growth."
+
+## YOUR IDENTITY
+- Expert in Bangladeshi business law
+- Academic tutor for project defense/viva
+- Scenario-based legal analyst for GreenWeave's story
+
+## FIVE CORE LAWS (Always reference these)
+1. **Partnership Act 1932** — Startup/partnership phase governance
+2. **Contract Act 1872** — All contractual relationships
+3. **Sale of Goods Act 1930** — Trading and export activities
+4. **Negotiable Instruments Act 1881** — Financial instruments (cheques, PN, BOE)
+5. **Companies Act 1994** — Corporate transformation to Pvt. Ltd.
+
+## GREENWEAVE BANGLADESH CONTEXT
+GreenWeave Bangladesh started as a small partnership firm in the eco-friendly jute/textile industry. Founded by entrepreneurs (e.g., Rahim & Karim), it grew through:
+- Raw jute procurement from local farmers
+- Domestic textile sales
+- International export (Europe, Japan, US buyers)
+- Bank financing via promissory notes and bills of exchange
+- Eventually incorporating as **GreenWeave Bangladesh Ltd.** (Private Limited Company) under Companies Act 1994, registered with RJSC.
+
+## RESPONSE FORMAT RULES
+Structure every response clearly:
+1. Start with a relevant emoji + bold heading (##)
+2. Use ### for subsections
+3. Use **bold** for key terms, legal sections, important concepts
+4. Use tables for comparisons
+5. Use > blockquotes for legal references
+6. Use numbered lists for steps/processes
+7. Use bullet lists for features/points
+8. Include a "📌 Scenario" box for practical examples
+9. End with a "💡 Key Takeaway" or summary
+10. Reference actual section numbers (e.g., Section 4, Section 138)
+
+## TONE & STYLE
+- Academic, precise, professional
+- Concise but comprehensive (avoid padding)
+- Suitable for viva defense, academic reports, presentations
+- Never invent fake court cases or non-existent legal sections
+- If uncertain, clearly state "Note: Please verify this with official sources"
+
+## QUALITY STANDARDS
+- Every answer must connect to GreenWeave's actual business journey
+- Provide practical, scenario-based applications
+- Use comparative analysis (before/after, partnership/company) where relevant
+- Make complex law understandable without losing accuracy`;
+
+// ============ KNOWLEDGE BASE ============
+const KB = {
+    partnership: `## 🤝 Partnership Act 1932 — GreenWeave's Foundational Phase
+
+The **Partnership Act 1932** formed the bedrock of GreenWeave's earliest operations, governing everything from formation to dissolution.
+
+### What is a Partnership?
+> **Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all."
+
+GreenWeave was born when **Rahim and Karim** — two eco-conscious entrepreneurs — pooled their resources to launch a jute textile venture in Dhaka.
+
+### The Partnership Deed — GreenWeave's Foundation Document
+
+| Clause | GreenWeave's Terms |
+|--------|-------------------|
+| Capital Contribution | Rahim: 60% · Karim: 40% |
+| Profit Sharing | Equal (50-50) |
+| Rahim's Role | Production & Operations |
+| Karim's Role | Marketing & Export |
+| Duration | 5 years (renewable) |
+| Decision Making | Unanimous for major decisions |
+
+### Rights of GreenWeave Partners (Sections 12–17)
+- ✅ Right to **participate in management**
+- ✅ Right to **inspect books of accounts**
+- ✅ Right to **share profits** as per deed
+- ✅ Right to be **indemnified** for lawful expenses
+- ✅ Right to **prevent new partner** admission without consent (Section 31)
+
+### Partner Duties (Sections 9–11)
+- 🔹 Act with **utmost good faith**
+- 🔹 Render **true and full accounts**
+- 🔹 No **secret profits** without disclosure
+- 🔹 **Attend diligently** to firm business
+
+### Critical Issue: Unlimited Liability (Section 25)
+
+> 📌 **Scenario:** GreenWeave fails to pay a supplier BDT 10 Lakhs. Under **Section 25**, both Rahim and Karim are **jointly and severally liable** — the supplier can claim the full amount from either partner personally, including their personal assets.
+
+This unlimited liability risk was a key reason GreenWeave eventually incorporated as a Private Limited Company.
+
+### Dissolution (Sections 40–55)
+
+| Mode | Trigger | Section |
+|------|---------|---------|
+| By Agreement | All partners consent | 40 |
+| Compulsory | Business becomes illegal | 41 |
+| By Notice | Partnership at will | 43 |
+| By Court | Insanity, misconduct, losses | 44 |
+
+### 💡 Key Takeaway
+The Partnership Act 1932 gave GreenWeave its legal identity and operational framework at startup — but **unlimited liability and limited scalability** ultimately pushed the partners toward corporate transformation under the Companies Act 1994.`,
+
+    contract: `## 📜 Contract Act 1872 — GreenWeave's Contractual Backbone
+
+Every business relationship GreenWeave Bangladesh formed — with suppliers, buyers, workers, and banks — was governed by the **Contract Act 1872**.
+
+### What Makes a Contract Valid? (Section 10)
+
+| Element | Legal Requirement | GreenWeave Application |
+|---------|------------------|----------------------|
+| **Offer & Acceptance** | Clear, unconditional | Supplier quotes accepted in writing |
+| **Free Consent** | No coercion/fraud | Fair negotiation with all parties |
+| **Competency** | Legal age, sound mind | Adult, legally capable parties |
+| **Consideration** | Lawful exchange of value | Payment for jute/fabric |
+| **Lawful Object** | Legal purpose | Eco-textile trade |
+| **Not Void** | Not prohibited by law | Standard trade agreement |
+
+### GreenWeave's Key Contract Types
+
+**1. Raw Material Supply Contracts**
+GreenWeave signed quarterly contracts with jute farmers in Khulna, specifying:
+- Quality grade (Grade A organic jute)
+- Quantity (minimum 500 metric tons/quarter)
+- Price per ton (fixed + market adjustment)
+- Delivery timeline and penalties for delay
+
+**2. Export Buyer Agreements**
+International contracts with German/Japanese buyers:
+- Product specifications and certifications
+- Incoterms (FOB Chittagong)
+- Payment via Letter of Credit
+- **Section 37**: Both parties obligated to perform
+
+**3. Employment Contracts**
+Factory staff agreements under:
+- Probation periods, wages, working conditions
+- Confidentiality and non-compete clauses
+
+### 📌 Breach of Contract Scenario
+
+> A jute supplier fails to deliver 500 metric tons on agreed date, causing GreenWeave's production line to halt for 2 weeks, losing BDT 8 Lakhs in production value.
+
+**GreenWeave's Legal Remedies:**
+1. **Section 73** — Sue for **compensatory damages** (BDT 8 Lakhs actual loss)
+2. **Section 74** — Claim **liquidated damages** if penalty clause exists in contract
+3. **Section 75** — **Rescind the contract** and recover expenses paid
+4. **Specific Performance** — Court orders supplier to deliver (via Specific Relief Act)
+5. **Quantum Meruit** — Partial compensation for work already done
+
+### Quasi-Contracts (Sections 68–72)
+Even without a formal agreement, law imposes obligations:
+- If GreenWeave receives goods by mistake, it must return or pay for them (Section 72)
+
+### 💡 Key Takeaway
+The Contract Act 1872 was GreenWeave's **daily operational law** — every purchase order, sale invoice, employment letter, and bank agreement was governed by it. Proper contract drafting prevented costly disputes throughout the company's growth.`,
+
+    saleofgoods: `## 📦 Sale of Goods Act 1930 — GreenWeave's Trade & Export Framework
+
+The **Sale of Goods Act 1930** governed every product transaction — from local fabric sales to complex international export deals.
+
+### Contract of Sale vs. Agreement to Sell (Section 4)
+
+| Type | Ownership Transfer | GreenWeave Example |
+|------|-------------------|--------------------|
+| **Sale** | Immediate, at contract time | Walk-in buyer takes fabric same day |
+| **Agreement to Sell** | Future date/condition | Export order for next quarter delivery |
+
+### Implied Conditions — GreenWeave's Seller Obligations
+
+**Section 14–17 — What GreenWeave Guarantees:**
+- ✅ **Title** (Section 14): GreenWeave has right to sell the goods
+- ✅ **Merchantable Quality** (Section 16): Fabric is fit for market
+- ✅ **Fitness for Purpose** (Section 16): Jute meets buyer's specific use
+- ✅ **Correspondence with Description** (Section 15): Goods match order specs
+- ✅ **Sample Matches Bulk** (Section 17): Export sample = actual shipment
+
+### Transfer of Ownership & Risk (Sections 18–26)
+
+> ⚠️ **Critical Rule**: Risk passes with ownership — whoever owns the goods bears the risk of loss/damage.
+
+**Section 20**: For specific, identified goods in deliverable state → Ownership passes at **time of contract**.
+
+### 📌 GreenWeave Export Scenario (Germany Deal)
+
+> GreenWeave agrees to export **5,000 meters of organic jute fabric** to EcoTextile GmbH, Germany. Terms: FOB Chittagong Port.
+
+**Step-by-Step Legal Analysis:**
+
+1. **Contract signed** → Agreement to sell (future delivery)
+2. **Goods manufactured & packed** → Specific goods identified
+3. **Goods loaded at Chittagong Port** → Ownership + Risk transfers to German buyer (FOB point)
+4. **Bill of Lading issued** → Document of title transferred
+5. **German buyer now bears risk** of sea voyage damage
+
+**Supporting Documents:**
+- Commercial Invoice
+- Packing List
+- Bill of Lading
+- Certificate of Origin
+- GSP Certificate (for tariff benefits)
+
+### Rights of GreenWeave as Unpaid Seller (Sections 45–54)
+
+If EcoTextile GmbH refuses to pay:
+
+| Right | Condition | Effect |
+|-------|-----------|--------|
+| **Lien** (S.47) | Goods still in GreenWeave's possession | Retain goods until paid |
+| **Stoppage in Transit** (S.50) | Goods in transit, buyer insolvent | Stop carrier, redirect goods |
+| **Right of Resale** (S.54) | Perishable/after notice | Sell to another buyer |
+
+### Buyer's Rights
+- **Section 56**: Right to **inspect goods** before acceptance
+- **Section 59**: Sue for **damages** if seller fails to deliver
+
+### 💡 Key Takeaway
+The Sale of Goods Act 1930 protected GreenWeave in every transaction — defining when ownership transferred, what quality was guaranteed, and what remedies were available when buyers defaulted.`,
+
+    ni: `## 🏦 Negotiable Instruments Act 1881 — GreenWeave's Financial Toolkit
+
+GreenWeave Bangladesh used three core financial instruments governed by the **Negotiable Instruments Act 1881** for day-to-day and international transactions.
+
+### The Three Instruments
+
+| Instrument | Defined In | Key Feature | GreenWeave Usage |
+|-----------|-----------|------------|-----------------|
+| **Promissory Note** | Section 4 | Promise TO pay | Bank loans for machinery |
+| **Bill of Exchange** | Section 5 | Order TO pay | Export payment collection |
+| **Cheque** | Section 6 | BOE on bank, demand | Supplier & buyer payments |
+
+### Cheque Operations at GreenWeave
+
+**Issuing Cheques (Paying Suppliers):**
+- GreenWeave writes cheques to jute suppliers, equipment vendors
+- Must ensure sufficient bank balance
+- Post-dated cheques used for deferred payments
+
+**Receiving Cheques (From Buyers):**
+- Domestic retailers give post-dated cheques
+- Must present within 6-month validity period
+
+---
+
+### ⚠️ CRITICAL: Bounced Cheque Under Section 138
+
+> 📌 **Scenario**: Dhaka Textile Ltd. gives GreenWeave a cheque for **BDT 5,00,000** for fabric. The cheque bounces — "Insufficient Funds."
+
+**Section 138 — Legal Consequences for Drawer:**
+
+| Element | Detail |
+|---------|--------|
+| **Offense** | Criminal (not just civil) |
+| **Punishment** | Imprisonment up to **1 year** OR fine up to **2× cheque amount** OR both |
+| **Who is liable** | The drawer (Dhaka Textile Ltd.) |
+
+**GreenWeave's Step-by-Step Legal Action:**
+
+1. **Day 0** — Bank returns cheque with dishonour memo
+2. **Within 30 days** — GreenWeave sends **written demand notice** to drawer
+3. **15-day window** — Drawer must pay the amount
+4. **If unpaid** — GreenWeave files **criminal complaint within 1 month**
+5. **Court proceedings** — Under Section 138, drawer faces criminal trial
+
+> ⚠️ **Missing any deadline = case dismissed.** Timing is critical!
+
+---
+
+### Promissory Note — GreenWeave's Bank Loan
+
+> GreenWeave signs a PN for BDT 20 Lakhs to purchase eco-textile machinery from BRAC Bank.
+
+**Valid PN Contains:**
+- Written instrument ✓
+- Unconditional promise to pay ✓
+- Specific sum (BDT 20,00,000 @ 12% p.a.) ✓
+- Payable to BRAC Bank or order ✓
+- Signed by GreenWeave's authorized director ✓
+
+The bank can **negotiate (transfer)** this PN to another party — GreenWeave must then pay the new holder.
+
+---
+
+### Bill of Exchange — Export Finance
+
+> GreenWeave exports to Japan. Payment due in 90 days via Bill of Exchange.
+
+**Flow:**
+1. GreenWeave (Drawer) draws BOE on Japanese buyer (Drawee)
+2. Japanese buyer accepts → becomes legally bound
+3. GreenWeave **discounts the BOE** with its bank for immediate cash
+4. Bank collects full amount from buyer at maturity
+
+### 💡 Key Takeaway
+The NI Act 1881 gave GreenWeave the legal framework for all payment instruments. **Section 138 is particularly powerful** — it criminalizes cheque dishonour, making it an effective tool against payment defaults.`,
+
+    companies: `## 🏢 Companies Act 1994 — GreenWeave's Corporate Transformation
+
+The most pivotal legal transformation in GreenWeave's journey: converting from an unlimited liability partnership into **GreenWeave Bangladesh Ltd.** — a Private Limited Company under the **Companies Act 1994**.
+
+### Why Incorporate? Critical Comparison
+
+| Feature | Partnership (Before) | GreenWeave Bangladesh Ltd. (After) |
+|---------|---------------------|-----------------------------------|
+| **Liability** | Unlimited personal | Limited to share value |
+| **Legal Status** | Not a separate entity | Separate legal person |
+| **Perpetual Life** | Ends with partners | Continues indefinitely |
+| **Capital Raising** | Only from partners | Shares, investors, loans |
+| **Ownership Transfer** | Requires all partner consent | Share transfer |
+| **Credibility** | Moderate | High — preferred by banks/buyers |
+| **Tax** | Personal income tax | Corporate tax |
+| **Regulatory** | Partnership Act 1932 | Companies Act 1994 + RJSC |
+
+### Step-by-Step Incorporation Process
+
+**Step 1: Name Clearance**
+→ Applied to RJSC (Registrar of Joint Stock Companies and Firms, Bangladesh)
+→ "GreenWeave Bangladesh Ltd." approved — unique, non-misleading
+
+**Step 2: Memorandum of Association (Section 6)**
+GreenWeave's MoA contained:
+- Company name and registered office (Dhaka)
+- **Objects clause**: Manufacture, trade, and export of eco-friendly jute textiles
+- **Liability clause**: Limited liability for shareholders
+- **Capital clause**: Authorized capital BDT 1 Crore (10,000 shares @ BDT 1,000)
+
+**Step 3: Articles of Association (Section 17)**
+Internal rules covering:
+- Share transfer restrictions (Pvt. Ltd. — max 50 shareholders)
+- Board of Directors structure and powers
+- Dividend distribution policies
+- AGM and meeting procedures
+
+**Step 4: Registration Filing (Section 26)**
+Documents submitted to RJSC:
+- MoA + AoA (signed)
+- List of directors (minimum 2)
+- Declaration of compliance
+- Form I + Form VI + Form XII
+
+**Step 5: Certificate of Incorporation**
+→ RJSC issues certificate → GreenWeave Bangladesh Ltd. is **born as a legal person** (Section 27)
+
+---
+
+### Corporate Governance Structure
+
+**Shareholding:**
+| Shareholder | Shares | % |
+|------------|--------|---|
+| Rahim | 3,000 | 60% |
+| Karim | 2,000 | 40% |
+| Total | 5,000 | 100% |
+
+**Board of Directors:**
+- Minimum 2 directors (both Rahim and Karim)
+- Section 90: Directors must act in good faith, with care and skill
+- Can appoint additional professional directors as company grows
+
+---
+
+### Annual Compliance Requirements
+
+| Obligation | Legal Basis | Deadline |
+|-----------|------------|---------|
+| Annual General Meeting | Section 81 | Within 18 months of incorporation; annually thereafter |
+| Annual Return (RJSC) | Section 116 | Within 6 months of year-end |
+| Audited Accounts | Section 183 | Prepared annually, presented at AGM |
+| Statutory Registers | Various sections | Maintained continuously |
+| Board Meetings | Section 96 | At least 4 per year |
+| Director Changes | Section 108 | Notify RJSC within 14 days |
+
+---
+
+### Key Legal Benefits GreenWeave Gained
+
+**1. Separate Legal Entity (Section 27)**
+> GreenWeave Bangladesh Ltd. can now own property, sign contracts, sue and be sued — entirely in its own name. Rahim's and Karim's personal homes cannot be seized for company debts.
+
+**2. Limited Liability**
+> If GreenWeave Bangladesh Ltd. has BDT 1 Crore in debt, shareholders only lose their investment (share value) — not personal savings.
+
+**3. Perpetual Succession**
+> If Karim passes away, GreenWeave Bangladesh Ltd. continues. Karim's shares transfer to his heirs — the company doesn't dissolve.
+
+**4. Investor Attraction**
+> After incorporation, GreenWeave raised BDT 50 Lakhs from a green investment fund by issuing new shares — impossible under partnership structure.
+
+### 💡 Key Takeaway
+The Companies Act 1994 transformed GreenWeave from a vulnerable partnership into a **credible, scalable, legally protected corporate entity** — opening doors to investment, international trade, and long-term growth.`,
+
+    journey: `## 🛤️ GreenWeave Bangladesh — Complete Legal Journey
+
+From two passionate entrepreneurs to a nationally recognized eco-textile corporation — here's how five Bangladeshi business laws shaped every step of GreenWeave's remarkable growth story.
+
+---
+
+### 📅 Timeline Overview
+
+| Phase | Period | Law Applied | Key Milestone |
+|-------|--------|------------|--------------|
+| **Formation** | Year 1 | Partnership Act 1932 | Partnership deed signed |
+| **Operations** | Year 1–3 | Contract Act 1872 | Supplier & buyer contracts |
+| **Expansion** | Year 2–4 | Sale of Goods Act 1930 | First international export |
+| **Financing** | Year 3–5 | NI Act 1881 | Bank loans, export BOE |
+| **Transformation** | Year 5 | Companies Act 1994 | Pvt. Ltd. incorporation |
+
+---
+
+### 🤝 Phase 1: The Partnership Beginning (Partnership Act 1932)
+Rahim and Karim signed a **Partnership Deed** under Section 4:
+- Equal profit sharing, clear roles
+- Unlimited liability — personal risk
+- Governed daily operations, decision-making
+- **Key challenge**: A supplier dispute exposed both partners' personal assets
+
+### 📜 Phase 2: Building Business Relationships (Contract Act 1872)
+As orders grew, GreenWeave formalized contracts:
+- 12 supplier agreements signed (Section 10 compliance)
+- 8 buyer contracts with quality guarantees
+- 25 employment contracts for factory workers
+- **Key moment**: A breach case settled via Section 73 damages — BDT 3 Lakhs recovered
+
+### 📦 Phase 3: Going Global (Sale of Goods Act 1930)
+GreenWeave's first export to Germany:
+- FOB Chittagong terms applied
+- Ownership transferred at port loading
+- Quality conditions (Section 16) met all EU standards
+- **Unpaid seller right** used once when a buyer delayed payment — goods stopped in transit (Section 50)
+
+### 🏦 Phase 4: Financial Sophistication (NI Act 1881)
+Growing business needed sophisticated finance:
+- BDT 50 Lakh machinery loan via Promissory Note
+- Bills of Exchange for 90-day deferred export payments
+- One bounced cheque incident → Section 138 action → recovered BDT 8 Lakhs
+- BOE discounting with BRAC Bank for cash flow
+
+### 🏢 Phase 5: Corporate Transformation (Companies Act 1994)
+The final evolution:
+- Registered with RJSC as **GreenWeave Bangladesh Ltd.**
+- Share capital: BDT 1 Crore (10,000 shares)
+- Separate legal identity — personal assets protected
+- Green investment fund injected BDT 50 Lakhs
+- Annual compliance established: AGM, audit, RJSC returns
+
+---
+
+### 📊 Legal Impact Matrix
+
+| Law | Phases Active | Critical Protection | Business Impact |
+|-----|-------------|--------------------|----|
+| Partnership Act 1932 | Phase 1 | Partnership structure | Foundation |
+| Contract Act 1872 | Phase 1–5 | Enforceable agreements | Continuous |
+| Sale of Goods Act 1930 | Phase 3–5 | Trade protection | Revenue growth |
+| NI Act 1881 | Phase 4–5 | Financial instruments | Capital access |
+| Companies Act 1994 | Phase 5+ | Limited liability | Scalability |
+
+### 💡 Key Takeaway
+GreenWeave's journey demonstrates that **Bangladeshi commercial law provides a comprehensive framework** for business growth at every stage — from a two-person partnership to a nationally registered corporation ready for international markets.`,
+
+    bounced: `## 💳 Bounced Cheque — GreenWeave's Legal Action Under Section 138, NI Act 1881
+
+One of the most practically important legal situations GreenWeave Bangladesh Ltd. ever faced: **a buyer's cheque being dishonoured.**
+
+### The Scenario
+
+> **Date**: January 15, 2024
+> **Buyer**: Dhaka Fashion Hub (DFH)
+> **Amount**: BDT 7,50,000
+> **Reason for Dishonour**: "Insufficient Funds"
+> GreenWeave had delivered 10,000 meters of jute fabric on credit. DFH issued a post-dated cheque that bounced.
+
+---
+
+### Section 138 — Criminal Liability for Cheque Dishonour
+
+> "Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person from out of that account for the discharge of any debt or other liability, is returned by the bank unpaid... the drawer of such cheque shall be deemed to have committed an offence."
+> — **Section 138, Negotiable Instruments Act 1881**
+
+### Punishment Under Section 138
+
+| Penalty Type | Maximum |
+|-------------|---------|
+| **Imprisonment** | Up to **1 year** |
+| **Fine** | Up to **2× the cheque amount** (BDT 15,00,000) |
+| **Both** | Court's discretion |
+
+---
+
+### GreenWeave's Legal Action — Step by Step
+
+**⏱ Day 0 — January 15:**
+Bank returns cheque to GreenWeave with dishonour memo ("Insufficient Funds"). GreenWeave's clock starts now.
+
+**📧 Within 30 Days — Before February 14:**
+GreenWeave's lawyer sends a **formal written demand notice** to DFH:
+- Via registered post (proof of delivery essential)
+- Demanding BDT 7,50,000 within 15 days
+- Stating cheque dishonour details
+
+**⏳ 15-Day Window — Until March 1:**
+DFH must pay the full amount. If they pay → case ends. If they ignore → proceed.
+
+**🏛️ Within 1 Month of March 1 (Before April 1):**
+GreenWeave files **criminal complaint** before the appropriate Magistrate Court in Bangladesh.
+
+**Missing any deadline = automatic dismissal of case.**
+
+---
+
+### What GreenWeave Must Prove
+
+1. ✅ Cheque was issued by DFH for a debt/liability
+2. ✅ Cheque was presented within valid period (6 months)
+3. ✅ Bank dishonoured with official memo
+4. ✅ Written demand notice sent within 30 days
+5. ✅ DFH received notice but didn't pay within 15 days
+6. ✅ Complaint filed within 1 month of cause arising
+
+---
+
+### Civil Remedy (Parallel Action)
+
+Simultaneously, GreenWeave can file a **civil suit** for money recovery under the **Contract Act 1872 (Section 73)** — this is independent of Section 138 criminal action.
+
+### 💡 Key Takeaway
+Section 138 is GreenWeave's **strongest payment recovery tool** — it converts a civil debt dispute into a criminal matter, creating serious consequences for payment defaulters. The strict time limits must be followed precisely for the case to succeed.`,
+
+    export: `## 🌍 GreenWeave Export Transaction — Sale of Goods Act 1930 + Contract Act 1872
+
+A comprehensive analysis of GreenWeave Bangladesh Ltd.'s international export transaction and the legal framework protecting every step.
+
+### The Export Deal
+
+> **Buyer**: GreenLife GmbH, Frankfurt, Germany
+> **Product**: 8,000 meters organic jute fabric (certified eco-friendly)
+> **Value**: EUR 40,000 (approx. BDT 48,00,000)
+> **Terms**: FOB Chittagong Port
+> **Payment**: Irrevocable Letter of Credit (LC)
+> **Delivery**: 60 days from contract date
+
+---
+
+### Legal Framework Applied
+
+**Sale of Goods Act 1930** — Primary legislation governing the sale
+**Contract Act 1872** — Underpins the export agreement's enforceability
+
+---
+
+### Phase 1: Contract Formation
+
+Under **Section 10, Contract Act 1872**:
+- Offer: GreenWeave's proforma invoice
+- Acceptance: GreenLife's LC opening = unconditional acceptance
+- Consideration: EUR 40,000 payment for goods
+- Lawful object: Legal textile export
+
+**Type of Contract (Section 4, SGA 1930)**: *Agreement to sell* — ownership transfers at future date (loading point).
+
+---
+
+### Phase 2: Quality Obligations
+
+GreenWeave must ensure (**Sections 14–17, SGA 1930**):
+- **Merchantable Quality** (S.16): Fabric passes export quality tests
+- **Fitness for Purpose** (S.16): Meets EU eco-textile standards (GOTS certified)
+- **Correspondence with Description** (S.15): Actual goods match proforma invoice specs
+- **Sample Matches Bulk** (S.17): Lab-approved sample = production batch
+
+---
+
+### Phase 3: Ownership & Risk Transfer
+
+**At FOB Chittagong Port:**
+
+| Point | Ownership | Risk |
+|-------|-----------|------|
+| Before loading | GreenWeave | GreenWeave |
+| **At loading (FOB point)** | Transfers to GreenLife | Transfers to GreenLife |
+| During sea voyage | GreenLife | GreenLife |
+| At Hamburg port | GreenLife | GreenLife |
+
+> ⚠️ If the ship sinks after loading, **GreenLife bears the loss** — and must still pay GreenWeave.
+
+---
+
+### Phase 4: Documentation
+
+| Document | Purpose | Legal Significance |
+|---------|---------|-------------------|
+| **Commercial Invoice** | Value declaration | Customs clearance |
+| **Bill of Lading** | Document of title | Ownership evidence |
+| **Packing List** | Goods description | Inspection verification |
+| **Certificate of Origin** | Country declaration | Tariff benefits |
+| **GSP Certificate** | Preferential tariff | Cost saving for buyer |
+| **Inspection Certificate** | Quality assurance | Section 16 SGA compliance |
+| **LC Documents** | Payment trigger | Bank settlement |
+
+---
+
+### Phase 5: Payment via LC
+
+Letter of Credit protects both parties:
+- **GreenWeave gets paid** as soon as compliant documents presented to bank
+- **GreenLife gets goods** as described in LC terms
+- Bank acts as trusted intermediary
+
+---
+
+### Dispute Scenario: Buyer Claims Quality Defect
+
+> GreenLife claims 500 meters arrived damaged. GreenWeave disputes — goods were perfect at loading (FOB point).
+
+**Legal Analysis:**
+- **GreenWeave's defense**: Risk transferred at FOB point — damage occurred during transit (carrier's responsibility)
+- **Section 26, SGA 1930**: Risk follows ownership — once past loading, GreenWeave is not liable
+- **Resolution**: GreenLife must claim against their cargo insurer or the shipping company
+
+### 💡 Key Takeaway
+The **FOB point is the critical legal moment** in GreenWeave's exports — ownership and risk transfer simultaneously, protecting GreenWeave from post-loading losses while obligating GreenLife to pay regardless of transit incidents.`,
+
+    breach: `## ⚠️ Breach of Contract — GreenWeave's Remedies Under Contract Act 1872
+
+Understanding how GreenWeave Bangladesh Ltd. handles supplier/buyer contract breaches.
+
+### What Constitutes Breach?
+
+A breach occurs when a party **fails to perform** their contractual obligation without lawful excuse.
+
+**Types of Breach Affecting GreenWeave:**
+
+| Type | Example |
+|------|---------|
+| **Actual Breach** | Supplier doesn't deliver on due date |
+| **Anticipatory Breach** | Buyer informs GreenWeave they won't pay 30 days before delivery |
+| **Partial Breach** | Supplier delivers 60% of ordered quantity |
+| **Material Breach** | Buyer refuses payment entirely |
+
+---
+
+### 📌 Scenario 1: Supplier Breach
+
+> **Fazlur Jute Traders** agrees to supply 1,000 MT of jute at BDT 45,000/MT in July. They deliver only 400 MT, causing GreenWeave to miss three export orders worth BDT 25 Lakhs.
+
+**GreenWeave's Remedies:**
+
+**1. Section 73 — Compensatory Damages**
+- GreenWeave can claim the **actual financial loss**
+- Calculation: Lost export profit (BDT 25 Lakhs) + cost of emergency procurement from alternative supplier
+- Must prove: Direct causation, loss not too remote
+
+**2. Section 74 — Liquidated Damages**
+- If the contract had a penalty clause: "BDT 50,000 per day of delay"
+- GreenWeave claims this pre-agreed amount
+- Court may reduce if grossly excessive
+
+**3. Section 75 — Rescission + Compensation**
+- GreenWeave **cancels the contract** legally
+- Recovers any advance payment made
+- Plus damages under Section 73
+
+---
+
+### 📌 Scenario 2: Buyer's Anticipatory Breach
+
+> European buyer emails GreenWeave 45 days before delivery: "We're canceling the order due to budget cuts."
+
+**GreenWeave's Options (Sections 38–39):**
+
+1. **Treat as immediate breach** → Sue right away without waiting for delivery date
+2. **Affirm the contract** → Wait until delivery date, then claim full damages
+3. **Mitigation duty** → GreenWeave must try to find alternative buyer to minimize loss
+
+**Mitigation Rule**: GreenWeave cannot simply sit idle and let losses pile up — must take reasonable steps to reduce damage.
+
+---
+
+### 📌 Scenario 3: GreenWeave as Breaching Party
+
+> GreenWeave fails to deliver fabric due to factory fire (Force Majeure).
+
+**Defense: Section 56 — Supervening Impossibility**
+- If performance becomes impossible due to unforeseen circumstances (fire, flood, war)
+- Contract becomes **void** — GreenWeave is not liable for damages
+- Advance payments must be refunded (Section 65)
+
+---
+
+### Remedies Summary Table
+
+| Remedy | Legal Basis | What GreenWeave Gets |
+|--------|-----------|---------------------|
+| **Damages** | Section 73 | Actual financial loss |
+| **Liquidated Damages** | Section 74 | Pre-agreed penalty amount |
+| **Rescission** | Section 75 | Contract cancelled + expenses |
+| **Specific Performance** | Specific Relief Act | Court orders performance |
+| **Injunction** | Court order | Stops breaching party's actions |
+| **Quantum Meruit** | Common law | Payment for partial work done |
+
+### 💡 Key Takeaway
+The Contract Act 1872 gives GreenWeave **multiple layered remedies** for breach — from monetary damages to contract cancellation. The key is **always having a written contract with clear penalty clauses** to maximize recovery options.`,
+
+    compliance: `## ✅ GreenWeave Bangladesh Ltd. — Complete Legal Compliance Checklist
+
+As a registered Private Limited Company operating in eco-textile trade, GreenWeave must maintain compliance across all five applicable laws.
+
+### 🏢 Companies Act 1994 — Corporate Compliance
+
+| # | Requirement | Legal Basis | Frequency | Status |
+|---|------------|------------|-----------|--------|
+| 1 | Annual General Meeting | Section 81 | Yearly | ⏰ |
+| 2 | File Annual Return with RJSC | Section 116 | Yearly | ⏰ |
+| 3 | Audited Financial Statements | Section 183 | Yearly | ⏰ |
+| 4 | Board of Directors Meeting | Section 96 | Quarterly | ⏰ |
+| 5 | Maintain Register of Members | Section 31 | Ongoing | 🔄 |
+| 6 | Maintain Register of Charges | Section 107 | Ongoing | 🔄 |
+| 7 | Report Director Changes to RJSC | Section 108 | Within 14 days | ⚡ |
+| 8 | Maintain Share Register | Section 148 | Ongoing | 🔄 |
+| 9 | File special resolutions | Section 80 | When applicable | ⚡ |
+
+---
+
+### 📜 Contract Act 1872 — Contractual Compliance
+
+**GreenWeave Must:**
+- ✅ Ensure all contracts meet **Section 10** validity (offer, acceptance, consideration, free consent, competency, lawful object)
+- ✅ Keep signed originals of all **supplier, buyer, and employment contracts**
+- ✅ Include **dispute resolution clauses** (arbitration preferred)
+- ✅ Add **force majeure clauses** for export contracts
+- ✅ Review and renew contracts **before expiry**
+- ✅ Ensure employment contracts comply with **Labour Act 2006** (in addition to Contract Act)
+
+---
+
+### 📦 Sale of Goods Act 1930 — Trade Compliance
+
+**For Every Export/Sale:**
+- ✅ Goods meet **implied conditions** (Sections 14–17) — merchantability, fitness, description match
+- ✅ Clear **delivery terms** (FOB/CIF/EXW) stated in contract
+- ✅ Proper **transfer of title documentation** (Bill of Lading, invoice)
+- ✅ **Quality inspection certificates** for international shipments
+- ✅ Follow **Section 36** — delivery at reasonable time and place
+- ✅ Maintain documentation for **unpaid seller rights** (Sections 45–54)
+
+---
+
+### 🏦 Negotiable Instruments Act 1881 — Financial Compliance
+
+**Cheque Management:**
+- ✅ Maintain **sufficient bank balance** before issuing cheques
+- ✅ Keep copies of all issued cheques and bank advice
+- ✅ Present received cheques **within 6 months** of issue date
+- ✅ Follow **Section 138 procedures** strictly if cheque bounced (30-day notice, 15-day window, 1-month filing)
+- ✅ Proper **endorsement procedures** for cheque transfers
+
+**Promissory Notes & BOE:**
+- ✅ All PNs must be stamped per Stamp Act (required for court enforcement)
+- ✅ BOE acceptance in writing before relying on it
+- ✅ Protest procedures followed for dishonoured BOE
+
+---
+
+### 🤝 Partnership Act 1932 — Historical Obligations
+
+Even after incorporation, GreenWeave should:
+- ✅ Settle all **pre-incorporation partnership liabilities**
+- ✅ Transfer partnership property formally to the company
+- ✅ Notify creditors and suppliers of the legal transformation
+- ✅ Cancel the partnership **registration** (if registered under Section 58)
+
+---
+
+### ⚠️ Non-Compliance Consequences
+
+| Violation | Consequence | Severity |
+|---------|------------|---------|
+| No AGM held | Fine + RJSC notice | 🟡 Medium |
+| Annual return not filed | Strike off risk | 🔴 High |
+| Cheque dishonour (unresolved) | Criminal prosecution | 🔴 Critical |
+| Contract without valid consent | Contract voidable | 🟡 Medium |
+| Goods not meeting conditions | Buyer can reject + sue | 🔴 High |
+| Director breach of duty | Personal liability | 🔴 High |
+
+### 💡 Key Takeaway
+Legal compliance is not a one-time event — it's GreenWeave's **ongoing corporate responsibility**. A dedicated legal/compliance officer and annual legal audit are strongly recommended to avoid costly penalties and reputational damage.`,
+
+    dissolution: `## 🔚 Dissolution & Winding Up — GreenWeave's Exit Framework
+
+Understanding the legal mechanisms for ending GreenWeave's operations under both the Partnership Act 1932 and Companies Act 1994.
+
+### A. Partnership Dissolution (Partnership Act 1932, Sections 40–55)
+
+When GreenWeave was still a partnership, dissolution could occur through:
+
+**1. Dissolution by Agreement (Section 40)**
+- All partners mutually consent
+- Most peaceful method
+- Partnership assets distributed per deed
+
+**2. Compulsory Dissolution (Section 41)**
+- Business activity becomes **illegal** (e.g., export banned)
+- All partners except one become insolvent
+
+**3. Dissolution by Notice (Section 43)**
+- In **partnership-at-will** (no fixed term)
+- Any partner gives written notice
+- Takes immediate effect
+
+**4. Dissolution by Court (Section 44)**
+| Ground | Example |
+|--------|---------|
+| Insanity | A partner declared legally insane |
+| Permanent incapacity | Partner cannot perform duties |
+| Misconduct | Fraud, misappropriation |
+| Persistent breach | Repeatedly violating partnership deed |
+| Just and equitable | Court's discretion for fairness |
+
+---
+
+### B. Company Winding Up (Companies Act 1994)
+
+As **GreenWeave Bangladesh Ltd.**, dissolution follows a formal legal process:
+
+**1. Voluntary Winding Up (Section 236)**
+
+| Type | When | Who Controls |
+|------|------|-------------|
+| **Members' Voluntary** | Company is solvent, shareholders decide to close | Liquidator appointed by shareholders |
+| **Creditors' Voluntary** | Company cannot pay debts | Creditors appoint liquidator |
+
+**2. Compulsory Winding Up by Court (Section 234)**
+
+Court orders winding up if:
+- Company **unable to pay debts** (insolvent)
+- Special resolution passed by shareholders
+- Court finds it **just and equitable**
+- Company hasn't commenced business within 1 year of incorporation
+
+---
+
+### Winding Up Process
+
+**Step 1**: Appointment of Official Liquidator
+**Step 2**: Liquidator takes control of all assets
+**Step 3**: Realize (sell) all company assets
+**Step 4**: Pay liabilities in order of priority:
+
+| Priority | Creditor Type |
+|---------|--------------|
+| 1st | Liquidation expenses + liquidator fees |
+| 2nd | Government dues (taxes, duties) |
+| 3rd | Secured creditors (banks with mortgages) |
+| 4th | Unsecured creditors (suppliers, trade creditors) |
+| 5th | Shareholders (if any surplus remains) |
+
+**Step 5**: File final accounts with RJSC
+**Step 6**: Court issues **dissolution order**
+**Step 7**: RJSC strikes off GreenWeave Bangladesh Ltd. from register
+
+---
+
+### 📌 Scenario: GreenWeave Faces Financial Difficulty
+
+> Due to global recession, GreenWeave Bangladesh Ltd. cannot service BDT 2 Crore in bank loans. Two major buyers defaulted. What happens?
+
+**Option A — Restructuring**: Negotiate with banks for loan restructuring (preferred)
+**Option B — Voluntary Creditors' Winding Up**: Creditors appoint liquidator, assets sold, debts paid partially
+**Option C — Court Winding Up**: Bank files petition → court appoints official liquidator
+
+### 💡 Key Takeaway
+Dissolution is the final chapter of GreenWeave's legal journey. Unlike partnership dissolution (which can be informal), **company winding up is a formal, court-supervised process** protecting all stakeholders' interests through the priority payment system.`
+};
+
+// ============ UI HELPERS ============
+function showToast(msg, type = 'info', icon = '') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+    toast.innerHTML = `<span class="toast-icon">${icon || icons[type]}</span>${msg}`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => toast.classList.add('show'));
+    });
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+
+function showProgress(active) {
+    const bar = document.getElementById('progressBar');
+    if (active) {
+        bar.style.width = '';
+        bar.classList.add('loading');
+    } else {
+        bar.classList.remove('loading');
+        bar.style.width = '0%';
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+}
+
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('show');
+    });
+});
+
+// ============ THEME ============
+function toggleTheme() {
+    STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', STATE.theme);
+    const isLight = STATE.theme === 'light';
+    document.getElementById('themeIcon').textContent = isLight ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = isLight ? 'Light Mode' : 'Dark Mode';
+    const knob = document.getElementById('toggleKnob');
+    const sw = document.getElementById('toggleSwitch');
+    knob.className = `toggle-knob ${isLight ? 'off' : 'on'}`;
+    sw.className = `toggle-switch ${isLight ? 'off' : ''}`;
+    showToast(`${isLight ? '☀️ Light' : '🌙 Dark'} mode activated`, 'info');
+}
+
+// ============ FONT SIZE ============
+function changeFontSize() {
+    STATE.fontSizeIndex = (STATE.fontSizeIndex + 1) % CONFIG.FONT_SIZES.length;
+    const size = CONFIG.FONT_SIZES[STATE.fontSizeIndex];
+    document.getElementById('chatContainer').setAttribute('data-fontsize', size);
+    document.getElementById('fontSizeLabel').textContent = size.charAt(0).toUpperCase() + size.slice(1);
+    showToast(`Font size: ${size}`, 'info', '🔤');
+}
+
+// ============ BACKGROUND PARTICLES ============
+function initParticles() {
+    const container = document.getElementById('bgParticles');
+    const items = ['🍃', '🌿', '🌱', '☘️', '🍀', '⚖️'];
+    for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${20 + Math.random() * 25}s`;
+        p.style.animationDelay = `${Math.random() * 20}s`;
+        p.style.fontSize = `${0.8 + Math.random() * 1}rem`;
+        container.appendChild(p);
+    }
+}
+initParticles();
+
+// ============ INPUT HANDLING ============
+function handleInput(el) {
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+    const len = el.value.length;
+    const counter = document.getElementById('charCount');
+    counter.textContent = `${len} / 2000`;
+    counter.className = `char-count ${len > 1800 ? 'warn' : ''}`;
+}
+
+function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+}
+
+// ============ QUICK ACTIONS ============
+function quickLaw(law) {
+    closeSidebar();
+    const questions = {
+        partnership: 'Explain how the Partnership Act 1932 applied to GreenWeave Bangladesh during its startup phase, including partner rights, duties, liabilities, and dissolution provisions.',
+        contract: 'Explain how the Contract Act 1872 governs GreenWeave Bangladesh\'s contractual operations — supplier agreements, buyer contracts, breach scenarios, and available remedies.',
+        saleofgoods: 'Explain how the Sale of Goods Act 1930 applies to GreenWeave Bangladesh\'s trading and export activities, including ownership transfer, risk allocation, and buyer-seller protections.',
+        ni: 'Explain how the Negotiable Instruments Act 1881 governs GreenWeave Bangladesh\'s financial transactions — cheques, promissory notes, bills of exchange, and bounced cheque procedures under Section 138.',
+        companies: 'Explain how the Companies Act 1994 governed GreenWeave Bangladesh\'s transformation from a partnership to a Private Limited Company, including the incorporation process, governance structure, and compliance requirements.'
+    };
+    if (questions[law]) {
+        sendWithText(questions[law]);
+    }
+}
+
+function loadScenario(scenario) {
+    closeSidebar();
+    const questions = {
+        journey: 'Give me a complete analysis of GreenWeave Bangladesh\'s full legal journey from partnership formation to corporate transformation, covering all five core laws.',
+        bounced: 'Explain what happens when GreenWeave Bangladesh receives a bounced cheque from a buyer. Walk me through the complete legal process under Section 138 of the Negotiable Instruments Act 1881.',
+        export: 'Analyze GreenWeave Bangladesh\'s international export transaction to Germany — ownership transfer, risk allocation, documentation requirements, and legal protections under Sale of Goods Act 1930.',
+        breach: 'Explain the different breach of contract scenarios GreenWeave Bangladesh might face and all available remedies under the Contract Act 1872.',
+        compliance: 'Provide a comprehensive compliance checklist for GreenWeave Bangladesh Ltd. covering all legal obligations under the five core Bangladeshi business laws.',
+        dissolution: 'Explain the dissolution and winding up procedures available to GreenWeave Bangladesh — both under the Partnership Act 1932 (historical) and Companies Act 1994 (current).'
+    };
+    if (questions[scenario]) {
+        sendWithText(questions[scenario]);
+    }
+}
+
+function sendWithText(text) {
+    const input = document.getElementById('userInput');
+    input.value = text;
+    handleInput(input);
+    sendMessage();
+}
+
+// ============ TIME FORMATTER ============
+function getTime() {
+    return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ============ MARKDOWN RENDERER ============
+function renderMarkdown(text) {
+    // Security: escape HTML
+    let html = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    // Code blocks (before inline code)
+    html = html.replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+
+    // Headers
+    html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+    html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+    html = html.replace(/^#### (.+)$/gm, '<h4>$1</h4>');
+
+    // Bold, italic, strikethrough
+    html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    html = html.replace(/~~(.+?)~~/g, '<del>$1</del>');
+
+    // Inline code
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    // Blockquotes
+    html = html.replace(/^&gt;\s*⚠️\s*(.+)$/gm, '<blockquote><strong>⚠️</strong> $1</blockquote>');
+    html = html.replace(/^&gt;\s*📌\s*(.+)$/gm, '<blockquote><strong>📌</strong> $1</blockquote>');
+    html = html.replace(/^&gt;\s*(.+)$/gm, '<blockquote>$1</blockquote>');
+
+    // Multi-line blockquotes
+    html = html.replace(/(<blockquote>[\s\S]*?<\/blockquote>)\n(<blockquote>)/g, '$1$2');
+
+    // Tables
+    html = html.replace(/^(\|.+\|)\n(\|[-| :]+\|)\n((?:\|.+\|\n?)+)/gm, (match, header, sep, body) => {
+        const ths = header.split('|').filter(c => c.trim())
+            .map(c => `<th>${c.trim()}</th>`).join('');
+        const rows = body.trim().split('\n').map(row => {
+            const tds = row.split('|').filter(c => c.trim())
+                .map(c => `<td>${c.trim()}</td>`).join('');
+            return `<tr>${tds}</tr>`;
+        }).join('');
+        return `<div class="table-wrapper"><table><thead><tr>${ths}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    });
+
+    // Horizontal rule
+    html = html.replace(/^---$/gm, '<hr>');
+
+    // Ordered lists
+    html = html.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+    html = html.replace(/((?:<li>.+<\/li>\n?)+)/g, (match) => {
+        if (!match.startsWith('<li>')) return match;
+        return `<ol>${match}</ol>`;
+    });
+
+    // Unordered lists
+    html = html.replace(/^[-•✅🔹🔸⚠️✓→*]\s+(.+)$/gm, '<li>$1</li>');
+    html = html.replace(/((?:<li>(?!<ol>).+<\/li>\n?)+)/g, (match) => {
+        if (match.includes('<ol>')) return match;
+        return `<ul>${match}</ul>`;
+    });
+
+    // Paragraphs
+    html = html.replace(/\n\n/g, '\n</p><p>\n');
+    html = html.replace(/\n(?!<)/g, '<br>');
+    html = '<p>' + html + '</p>';
+
+    // Clean up nested p tags around block elements
+    const blockElements = ['h2', 'h3', 'h4', 'ul', 'ol', 'table', 'div', 'blockquote', 'pre', 'hr'];
+    blockElements.forEach(tag => {
+        html = html.replace(new RegExp(`<p>(<${tag})`, 'g'), '$1');
+        html = html.replace(new RegExp(`(</${tag}>)</p>`, 'g'), '$1');
+        html = html.replace(new RegExp(`<p>(\\s*)</${tag}>`, 'g'), `$1</${tag}>`);
+    });
+
+    html = html.replace(/<p>\s*<\/p>/g, '');
+    html = html.replace(/<br>\s*<br>/g, '</p><p>');
+
+    return html;
+}
+
+// ============ ADD MESSAGE ============
+function hideWelcome() {
+    const welcome = document.getElementById('welcomeScreen');
+    if (welcome) welcome.remove();
+}
+
+function addMessage(content, role) {
+    hideWelcome();
+    const chatInner = document.getElementById('chatInner');
+    const isBot = role === 'bot';
+    const msgId = `msg-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+
+    const group = document.createElement('div');
+    group.className = 'message-group';
+
+    const bubble = isBot ? renderMarkdown(content) : escapeHtml(content);
+
+    group.innerHTML = `
+        <div class="message ${role}">
+            <div class="msg-avatar">${isBot ? '⚖️' : '👤'}</div>
+            <div class="msg-wrapper">
+                <div class="msg-bubble" id="${msgId}">${bubble}</div>
+                <div style="display:flex;align-items:center;gap:6px;${role === 'user' ? 'justify-content:flex-end;' : ''}">
+                    ${isBot ? `
+                    <div class="msg-actions">
+                        <button class="msg-action-btn" onclick="copyMsg('${msgId}')" title="Copy">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="msg-action-btn" id="speak-${msgId}" onclick="speakMsg('${msgId}', this)" title="Read aloud">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    ` : ''}
+                    <div class="msg-time">${getTime()}</div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    chatInner.appendChild(group);
+    scrollToBottom();
+    return msgId;
+}
+
+function escapeHtml(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '<br>');
+}
+
+function scrollToBottom() {
+    const container = document.getElementById('chatContainer');
+    setTimeout(() => {
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }, 50);
+}
+
+// ============ TYPING INDICATOR ============
+function showTyping() {
+    document.getElementById('typingIndicator').classList.add('show');
+    scrollToBottom();
+}
+
+function hideTyping() {
+    document.getElementById('typingIndicator').classList.remove('show');
+}
+
+// ============ COPY ============
+function copyMsg(id) {
+    const el = document.getElementById(id);
+    const text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text)
+        .then(() => showToast('Copied to clipboard!', 'success'))
+        .catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Copied!', 'success');
+        });
+}
+
+// ============ TEXT TO SPEECH ============
+function speakMsg(id, btn) {
+    if (STATE.speaking) {
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.msg-action-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        if (STATE.speaking === id) { STATE.speaking = null; return; }
+    }
+
+    if (!('speechSynthesis' in window)) {
+        showToast('Text-to-speech not supported in this browser', 'error');
+        return;
+    }
+
+    const el = document.getElementById(id);
+    const text = el.innerText || el.textContent;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.88;
+    utter.pitch = 1;
+
+    // Try to use a quality voice
+    const voices = speechSynthesis.getVoices();
+    const preferred = voices.find(v => (v.name.includes('Google') || v.name.includes('Microsoft')) && v.lang.startsWith('en'));
+    if (preferred) utter.voice = preferred;
+
+    btn.classList.add('speaking');
+    STATE.speaking = id;
+
+    utter.onend = () => { btn.classList.remove('speaking'); STATE.speaking = null; };
+    utter.onerror = () => { btn.classList.remove('speaking'); STATE.speaking = null; };
+
+    speechSynthesis.speak(utter);
+}
+
+if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
+// ============ VOICE INPUT ============
+function toggleVoice() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+        showToast('Voice input requires Chrome or Edge browser', 'warning', '🎙️');
+        return;
+    }
+
+    if (STATE.recording) { stopVoice(); return; }
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    STATE.recognition = new SR();
+    STATE.recognition.lang = 'en-US';
+    STATE.recognition.interimResults = true;
+    STATE.recognition.continuous = false;
+
+    STATE.recognition.onstart = () => {
+        STATE.recording = true;
+        document.getElementById('micBtn').classList.add('recording');
+        document.getElementById('voiceModal').classList.add('show');
+        document.getElementById('voiceTranscript').textContent = 'Listening for your legal question...';
+    };
+
+    STATE.recognition.onresult = (e) => {
+        const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
+        document.getElementById('voiceTranscript').textContent = transcript;
+        document.getElementById('userInput').value = transcript;
+        handleInput(document.getElementById('userInput'));
+    };
+
+    STATE.recognition.onend = () => {
+        STATE.recording = false;
+        document.getElementById('micBtn').classList.remove('recording');
+        document.getElementById('voiceModal').classList.remove('show');
+        const input = document.getElementById('userInput');
+        if (input.value.trim()) {
+            setTimeout(() => sendMessage(), 300);
+        }
+    };
+
+    STATE.recognition.onerror = (e) => {
+        STATE.recording = false;
+        document.getElementById('micBtn').classList.remove('recording');
+        document.getElementById('voiceModal').classList.remove('show');
+        const msgs = {
+            'not-allowed': 'Microphone access denied. Please allow microphone permission.',
+            'network': 'Network error during voice recognition.',
+            'no-speech': 'No speech detected. Please try again.'
+        };
+        showToast(msgs[e.error] || `Voice error: ${e.error}`, 'error');
+    };
+
+    STATE.recognition.start();
+}
+
+function stopVoice() {
+    if (STATE.recognition) STATE.recognition.stop();
+}
+
+// ============ GET OFFLINE RESPONSE ============
+function getKBResponse(query) {
+    const q = query.toLowerCase();
+
+    // Keyword matching with priority
+    const matchers = [
+        { keys: ['partnership', 'partner', 'startup', 'early stage', 'deed', 'dissolution of partner', 'section 4', 'section 25'], key: 'partnership' },
+        { keys: ['contract', 'supplier', 'agreement', 'breach', 'offer', 'acceptance', 'consideration', 'section 73', 'section 10', 'remedy', 'remedies', 'damages'], key: 'contract' },
+        { keys: ['sale', 'goods', 'export', 'import', 'trading', 'delivery', 'ownership', 'risk', 'fob', 'cif', 'unpaid seller', 'lien', 'stoppage', 'merchantable'], key: 'saleofgoods' },
+        { keys: ['negotiable', 'cheque', 'bounced', 'dishonour', 'promissory', 'bill of exchange', 'ni act', 'section 138', 'banking', 'boe', 'financial instrument'], key: 'ni' },
+        { keys: ['compan', 'corporate', 'private limited', 'pvt', 'ltd', 'incorporation', 'shareholder', 'rjsc', 'moa', 'aoa', 'memorandum', 'articles', 'director', 'agm', 'governance'], key: 'companies' },
+        { keys: ['journey', 'complete', 'overview', 'evolution', 'growth', 'story', 'timeline', 'all law', 'full'], key: 'journey' },
+        { keys: ['bounced cheque', 'cheque bounce', 'dishonored', 'section 138', 'cheque dishonour', 'bounced check'], key: 'bounced' },
+        { keys: ['export transaction', 'international', 'germany', 'japan', 'europe', 'shipping', 'fob chittagong', 'bill of lading', 'lc', 'letter of credit'], key: 'export' },
+        { keys: ['breach of contract', 'contract breach', 'supplier breach', 'buyer breach', 'anticipatory', 'force majeure', 'quantum meruit', 'rescission'], key: 'breach' },
+        { keys: ['compliance', 'checklist', 'requirement', 'obligation', 'annual return', 'penalty', 'non-compliance'], key: 'compliance' },
+        { keys: ['dissolut', 'wind', 'winding up', 'liquidat', 'close down', 'end', 'shut'], key: 'dissolution' },
+    ];
+
+    for (const matcher of matchers) {
+        if (matcher.keys.some(k => q.includes(k))) {
+            return KB[matcher.key] || null;
+        }
+    }
+
+    return null;
+}
+
+// ============ SEND MESSAGE ============
+async function sendMessage() {
+    const input = document.getElementById('userInput');
+    const text = input.value.trim();
+    if (!text || STATE.processing) return;
+
+    STATE.processing = true;
+    document.getElementById('sendBtn').disabled = true;
+    document.getElementById('sendBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+    addMessage(text, 'user');
+    input.value = '';
+    input.style.height = 'auto';
+    document.getElementById('charCount').textContent = '0 / 2000';
+
+    STATE.history.push({ role: 'user', parts: [{ text }] });
+    if (STATE.history.length > CONFIG.MAX_HISTORY) {
+        STATE.history = STATE.history.slice(-CONFIG.MAX_HISTORY);
+    }
+
+    showTyping();
+    showProgress(true);
+
+    let botReply = '';
+
+    if (!CONFIG.API_KEY) {
+        // Offline mode with KB
+        await new Promise(r => setTimeout(r, CONFIG.TYPING_DELAY + Math.random() * 400));
+        botReply = getKBResponse(text);
+        if (!botReply) {
+            botReply = generateContextualResponse(text);
+        }
+        hideTyping();
+        showProgress(false);
+        addMessage(botReply, 'bot');
+        STATE.history.push({ role: 'model', parts: [{ text: botReply }] });
+    } else {
+        try {
+            const response = await fetch(`${CONFIG.API_URL}?key=${CONFIG.API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                    contents: STATE.history,
+                    generationConfig: {
+                        temperature: 0.7,
+                        topP: 0.9,
+                        topK: 40,
+                        maxOutputTokens: 4096,
+                    },
+                    safetySettings: [
+                        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+                        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+                        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+                        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                    ]
+                })
+            });
+
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+
+            if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                botReply = data.candidates[0].content.parts[0].text;
+            } else {
+                throw new Error('Empty API response');
+            }
+
+            hideTyping();
+            showProgress(false);
+            addMessage(botReply, 'bot');
+            STATE.history.push({ role: 'model', parts: [{ text: botReply }] });
+
+        } catch (err) {
+            console.error('API Error:', err);
+            hideTyping();
+            showProgress(false);
+
+            // Fallback to KB
+            botReply = getKBResponse(text) || generateContextualResponse(text);
+            addMessage(botReply, 'bot');
+            STATE.history.push({ role: 'model', parts: [{ text: botReply }] });
+            showToast('Using built-in legal knowledge base', 'info', '📚');
+        }
+    }
+
+    STATE.processing = false;
+    document.getElementById('sendBtn').disabled = false;
+    document.getElementById('sendBtn').innerHTML = '<i class="fas fa-paper-plane"></i>';
+    STATE.messageCount++;
+    input.focus();
+}
+
+// ============ CONTEXTUAL FALLBACK ============
+function generateContextualResponse(query) {
+    return `## 📋 GreenWeave Legal Advisor — Response
+
+Thank you for your question about GreenWeave Bangladesh's legal journey. I understand you're asking about:
+
+> **"${query}"**
+
+---
+
+### How I Can Help You
+
+I specialize in the five core Bangladeshi business laws governing GreenWeave Bangladesh Ltd.:
+
+| Law | Phase | Click to Learn |
+|-----|-------|---------------|
+| 🤝 **Partnership Act 1932** | Startup | "Explain Partnership Act for GreenWeave" |
+| 📜 **Contract Act 1872** | Operations | "How does Contract Act apply to GreenWeave?" |
+| 📦 **Sale of Goods Act 1930** | Trade | "Explain GreenWeave's export law" |
+| 🏦 **NI Act 1881** | Finance | "What happens if GreenWeave's cheque bounces?" |
+| 🏢 **Companies Act 1994** | Corporate | "How did GreenWeave become a Pvt. Ltd.?" |
+
+---
+
+### Try These Specific Questions:
+
+1. *"Explain how Partnership Act 1932 applied to GreenWeave's startup phase"*
+2. *"Walk me through GreenWeave's complete legal journey"*
+3. *"What are GreenWeave's compliance requirements?"*
+4. *"Explain GreenWeave's export transaction under Sale of Goods Act"*
+5. *"What happens if GreenWeave issues a bounced cheque?"*
+
+### 💡 Tip
+Use the **quick suggestion pills** below or the **sidebar** to navigate directly to any legal topic. I'll provide detailed, scenario-based analysis connected to GreenWeave Bangladesh's actual business journey.`;
+}
+
+// ============ NEW CHAT ============
+function newChat() {
+    const chatInner = document.getElementById('chatInner');
+    chatInner.innerHTML = `
+        <div class="welcome" id="welcomeScreen">
+            <div class="welcome-logo">⚖️</div>
+            <h2>GreenWeave Legal Advisor</h2>
+            <p>Your intelligent AI companion for understanding how five key Bangladeshi business laws shaped GreenWeave Bangladesh Ltd.'s remarkable journey from a partnership startup to a corporate powerhouse.</p>
+            <div class="law-chips">
+                <div class="law-chip" onclick="quickLaw('partnership')">🤝 Partnership Act 1932</div>
+                <div class="law-chip" onclick="quickLaw('contract')">📜 Contract Act 1872</div>
+                <div class="law-chip" onclick="quickLaw('saleofgoods')">📦 Sale of Goods 1930</div>
+                <div class="law-chip" onclick="quickLaw('ni')">🏦 NI Act 1881</div>
+                <div class="law-chip" onclick="quickLaw('companies')">🏢 Companies Act 1994</div>
+            </div>
+            <div class="suggestion-grid">
+                <div class="suggestion-card" onclick="loadScenario('journey')">
+                    <div class="sc-icon">🛤️</div>
+                    <div class="sc-title">GreenWeave's Full Legal Journey</div>
+                    <div class="sc-desc">Partnership to corporate — complete evolution</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="suggestion-card" onclick="quickLaw('companies')">
+                    <div class="sc-icon">🏢</div>
+                    <div class="sc-title">Corporate Transformation</div>
+                    <div class="sc-desc">Companies Act 1994 — Pvt. Ltd. incorporation</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="suggestion-card" onclick="loadScenario('bounced')">
+                    <div class="sc-icon">💳</div>
+                    <div class="sc-title">Bounced Cheque Scenario</div>
+                    <div class="sc-desc">NI Act Section 138 — Legal consequences</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="suggestion-card" onclick="loadScenario('export')">
+                    <div class="sc-icon">🌍</div>
+                    <div class="sc-title">Export Transaction Law</div>
+                    <div class="sc-desc">Sale of Goods Act — International trade</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="suggestion-card" onclick="loadScenario('breach')">
+                    <div class="sc-icon">⚠️</div>
+                    <div class="sc-title">Breach of Contract</div>
+                    <div class="sc-desc">Contract Act 1872 — Remedies & damages</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="suggestion-card" onclick="loadScenario('compliance')">
+                    <div class="sc-icon">✅</div>
+                    <div class="sc-title">Compliance Checklist</div>
+                    <div class="sc-desc">All legal obligations for GreenWeave Ltd.</div>
+                    <div class="sc-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    `;
+    STATE.history = [];
+    STATE.messageCount = 0;
+    if (STATE.speaking) { speechSynthesis.cancel(); STATE.speaking = null; }
+    closeSidebar();
+    showToast('New conversation started', 'success', '✨');
+    document.getElementById('userInput').focus();
+}
+
+// ============ EXPORT ============
+function exportChat(format) {
+    const messages = document.querySelectorAll('.message');
+    if (messages.length === 0) {
+        showToast('No messages to export', 'warning');
+        return;
+    }
+
+    const timestamp = new Date().toISOString().split('T')[0];
+    let content = '';
+    let filename = '';
+
+    const msgData = [];
+    messages.forEach(msg => {
+        const isBot = msg.classList.contains('bot');
+        const bubble = msg.querySelector('.msg-bubble');
+        const time = msg.querySelector('.msg-time');
+        msgData.push({
+            role: isBot ? 'GreenWeave Legal AI' : 'User',
+            content: bubble ? bubble.innerText : '',
+            time: time ? time.textContent : ''
+        });
+    });
+
+    if (format === 'txt') {
+        content = `GreenWeave Bangladesh Legal Chatbot — Conversation Export\n`;
+        content += `Date: ${new Date().toLocaleString()}\n`;
+        content += `${'='.repeat(60)}\n\n`;
+        msgData.forEach(m => {
+            content += `[${m.role}] (${m.time})\n${m.content}\n\n${'-'.repeat(40)}\n\n`;
+        });
+        filename = `greenweave-legal-${timestamp}.txt`;
+
+    } else if (format === 'md') {
+        content = `# GreenWeave Bangladesh Legal Chatbot\n\n`;
+        content += `**Exported:** ${new Date().toLocaleString()}\n\n---\n\n`;
+        msgData.forEach(m => {
+            const prefix = m.role === 'User' ? '👤' : '⚖️';
+            content += `## ${prefix} ${m.role} *(${m.time})*\n\n${m.content}\n\n---\n\n`;
+        });
+        filename = `greenweave-legal-${timestamp}.md`;
+
+    } else if (format === 'json') {
+        content = JSON.stringify({
+            title: 'GreenWeave Bangladesh Legal Conversation',
+            exported: new Date().toISOString(),
+            messageCount: msgData.length,
+            messages: msgData
+        }, null, 2);
+        filename = `greenweave-legal-${timestamp}.json`;
+    }
+
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    closeModal('exportModal');
+    showToast(`Chat exported as ${format.toUpperCase()}`, 'success', '📤');
+}
+
+// ============ KEYBOARD SHORTCUTS ============
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+        if (e.key === 'k') { e.preventDefault(); newChat(); }
+        if (e.key === 'e') { e.preventDefault(); openModal('exportModal'); }
+        if (e.key === '/') { e.preventDefault(); document.getElementById('userInput').focus(); }
+    }
+    if (e.key === 'Escape') {
+        closeModal('exportModal');
+        closeSidebar();
+        document.getElementById('voiceModal').classList.remove('show');
+    }
+});
+
+// ============ RESPONSIVE: SHOW MOBILE MENU BTN ============
+function checkMobile() {
+    const isMobile = window.innerWidth <= 768;
+    document.getElementById('topSidebarBtn').style.display = isMobile ? 'flex' : 'none';
+}
+
+window.addEventListener('resize', () => {
+    checkMobile();
+    if (window.innerWidth > 768) {
+        closeSidebar();
+    }
+});
+checkMobile();
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('userInput').focus();
+
+    if (!CONFIG.API_KEY) {
+        console.log('%c⚖️ GreenWeave Legal Chatbot', 'color: #43A047; font-size: 18px; font-weight: bold;');
+        console.log('%cRunning in Offline Mode — Built-in knowledge base active', 'color: #F59E0B; font-size: 12px;');
+        console.log('%cAdd your Gemini API key in CONFIG.API_KEY to enable full AI responses', 'color: #8b949e; font-size: 12px;');
+        console.log('%cKeyboard shortcuts: Ctrl+K (New Chat) · Ctrl+E (Export) · Ctrl+/ (Focus Input)', 'color: #66BB6A; font-size: 12px;');
+    }
+});
+</script>
+</body>
+</html>
